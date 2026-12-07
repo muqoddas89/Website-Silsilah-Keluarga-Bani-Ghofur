@@ -1,0 +1,4 @@
+.book-jump-group{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0}.book-jump{width:85px;padding:8px}.book-export-status:empty{display:none}.paper-page{min-height:650px}.paper-page p{white-space:pre-line}.book-actions{flex-wrap:wrap}.book-export-status{color:#064e3b}.paper-page .book-entry{margin-top:3px;margin-bottom:3px}@media(max-width:700px){.paper-page{min-height:420px}}@media print{.paper-page{min-height:0}.book-jump-group{display:none}}
+
+/* Browser printing: compact entries to accommodate the same dense pages. */
+@media print{#print-area .paper-page{box-sizing:border-box;height:auto;min-height:0;padding:4mm 3mm}#print-area .paper-page .book-entry{font-size:10pt;line-height:1.2;margin:1mm 0}#print-area .paper-page h3{margin:2mm 0 4mm}#print-area .paper-page .page-num{margin-top:4mm}}
