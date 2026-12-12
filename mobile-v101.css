@@ -1,0 +1,59 @@
+/* Mode-specific UI; print rules deliberately untouched. */
+@media screen {
+#filter-toggle{border:1px solid #d9d2c3;background:#f9f6ed;color:#43564a;border-radius:8px;min-height:40px;padding:7px 10px}
+#tree-filters #refresh-data{display:none!important}
+.book-top-101 .book-actions{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+.book-top-101 p{font-size:.8rem;margin:5px 0 10px}
+.book-toc-101 summary{cursor:pointer;font-weight:700;color:#064e3b;padding:10px 0}
+}
+@media screen and (max-width:700px){
+body.genealogy-active header .nav{min-height:48px;padding-block:5px;gap:5px;flex-wrap:wrap}
+body.genealogy-active header .brand{gap:6px;flex:1;min-width:0;font-size:.8rem}
+body.genealogy-active header .brand img{width:34px}
+body.genealogy-active header .brand strong{font-size:.85rem;line-height:1.12}
+body.genealogy-active header .brand small{display:none}
+body.genealogy-active header .menu{min-height:38px;padding:5px 9px}
+body.genealogy-active .admin-bar{padding:2px 12px;gap:6px;font-size:10px}
+body.genealogy-active .admin-bar .btn{min-height:34px;padding:5px 8px}
+#genealogy .subhero{padding:6px 0 7px;border-bottom-width:2px}
+#genealogy .subhero h1{font-size:1.18rem;line-height:1.2;margin:0}
+#genealogy .subhero p{display:none}
+#genealogy .wrap{padding-inline:8px}
+#genealogy .genealogy-main{padding-block:6px 16px}
+#genealogy .preview-note{margin:3px 0;font-size:.72rem}
+#genealogy .tabs{margin:0 0 6px;padding:3px;gap:3px;border-radius:9px}
+#genealogy .tabs button{min-height:40px;font-size:clamp(.68rem,3.2vw,.84rem);padding:4px 2px;border-radius:7px}
+#genealogy .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:0 0 6px}
+#genealogy .tools .search-wrap{grid-column:1;min-width:0}
+#genealogy .tools #kin{grid-column:2;white-space:nowrap;padding:5px 8px;font-size:.75rem}
+#genealogy .tools input,#genealogy .tools button{min-height:40px;font-size:.86rem;padding:5px 7px}
+#genealogy .tools #results{max-height:45dvh;min-width:min(300px,90vw);z-index:15}
+#genealogy .tools #results button{white-space:normal;line-height:1.3}
+#filter-toggle{min-height:34px;font-size:.75rem;margin:0 0 5px;padding:5px 10px}
+#tree-filters{margin:0 0 6px;gap:4px;justify-content:flex-start}
+#tree-filters .filter-caption{display:none}
+#tree-filters select{max-width:none;flex:1;min-width:0;min-height:36px}
+#genealogy .panel{padding:6px;border-radius:9px}
+#tree-panel #canvas{height:clamp(200px,calc(100dvh - 245px),700px);min-height:200px}
+#tree-panel:fullscreen #canvas{height:calc(100dvh - 60px)}
+#genealogy .zoom{margin-top:5px;gap:4px}
+#genealogy .zoom button{min-height:36px;min-width:36px;padding:4px 8px}
+#genealogy .family-banner{padding:10px;margin:5px 0;gap:8px}
+#genealogy .family-banner h2{font-size:1.25rem;line-height:1.15}
+#genealogy .crumbs{gap:2px;font-size:.78rem}
+#genealogy .crumbs button{padding:4px 3px}
+#genealogy .spouse-group{margin:6px 0;padding:8px}
+#genealogy .family-tile{min-height:62px;padding:8px;gap:8px}
+#genealogy .family-grid{gap:6px}
+#genealogy .family-tile strong{font-size:1rem}
+#genealogy .book-top-101 .book-actions{display:flex;gap:5px;margin:0 0 5px}
+#genealogy .book-top-101 .book-actions button{flex:1 1 auto;font-size:.75rem;min-height:40px;padding:6px 8px}
+#genealogy .book-top-101 p{font-size:.72rem;margin:4px 0 6px}
+#genealogy .book-layout{gap:8px;grid-template-columns:1fr}
+#genealogy .book-layout .book-cover{width:min(56%,210px);padding:9px 6px 0}
+#genealogy .book-layout .book-cover h2{font-size:1rem;margin:4px 0}
+#genealogy .book-layout .book-cover>img:first-child{width:32px}
+#genealogy .book-toc-101 summary{font-size:.9rem;padding:6px 0}
+#genealogy #book-content{margin-top:8px}
+}
+@media screen and (max-width:700px){#tree-panel #canvas{height:var(--fit-tree-height,clamp(200px,calc(100dvh - 310px),700px));min-height:180px}#tree-panel:fullscreen #canvas{height:calc(100dvh - 60px)}}
