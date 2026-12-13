@@ -1,10 +1,17 @@
 'use strict';
 const $=id=>document.getElementById(id), all=(s)=>Array.from(document.querySelectorAll(s));
 let nodes=[];
-let map=new Map(nodes.map(n=>[n.id,n])); let childIndexSource=null, childIndex=new Map(); const kids=id=>{if(childIndexSource!==nodes){childIndexSource=nodes;childIndex=new Map();for(const n of nodes){if(!childIndex.has(n.parent))childIndex.set(n.parent,[]);childIndex.get(n.parent).push(n)}}return childIndex.get(id)||[]};let mode='tree', expanded=new Set(['root']), selected='',scale=1;
+let map=new Map(), lineage102=null;
+const nodeId102=id=>id===map.get('root')?.real?'root':id;
+const kids=id=>{const n=map.get(id);return n&&lineage102?(lineage102.down.get(n.real)||[]).map(x=>map.get(nodeId102(x))).filter(Boolean):[]};
+function generationNumbers102(id){let n=map.get(nodeId102(id));return n?(lineage102?.generations(n.real).length?lineage102.generations(n.real):n.gen?[n.gen]:[]):[]}
+function generationValue102(id){return generationNumbers102(id).join('/G')}
+function allAncestors102(id){let n=map.get(id);return n&&lineage102?lineage102.ancestors(n.real).map(nodeId102):ancestorIds(id)}
+function matchesLineage102(n,branch='',limit=0){if(n.id==='root')return true;let d=lineage102?.depths(n.real,branch)||[];return d.some(g=>!limit||g<=limit)}
+let mode='tree', expanded=new Set(['root']), selected='',scale=1;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function ancestorIds(id){let a=[];while(id&&map.has(id)&&!a.includes(id)){a.push(id);id=map.get(id).parent}return a}
-function match(n){return (!$("branch").value||n.id==='root'||n.branch===$('branch').value)&&(!$('generation').value||n.gen<=Number($('generation').value))}
+function match(n){return matchesLineage102(n,$('branch').value,Number($('generation').value)||0)}
 function showDialog(title,body){$('dialog-title').textContent=title;$('dialog-body').replaceChildren();if(typeof body==='string')$('dialog-body').textContent=body;else $('dialog-body').append(body);if(!$('dialog').open)$('dialog').showModal()}
 $('close').onclick=()=>$('dialog').close(); $('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))$('dialog').close()});
 function detail(n){const d=el('div');d.append(el('p','',`Generasi ${n.gen}`),el('p','',n.id==='root'?'Leluhur utama keluarga.':(n.status||'')),el('p','',`Jalur: ${ancestorIds(n.id).reverse().map(id=>map.get(id).name).join(' → ')}`));if(n.nickname)d.append(el('p','','Nama panggilan: '+n.nickname)); if(n.parents?.length)d.append(el('p','','Orang tua: '+n.parents.join(', '))); if(n.spouses?.length)d.append(el('p','','Pasangan: '+n.spouses.join(', '))); showDialog(n.name,d)}

@@ -1,16 +1,17 @@
 'use strict';
 // Shared view anchor, independent of tree-only filters. No database changes.
-let focus101='', filterOpen101=false;
+let focus101='', filterOpen101=false, familyTrail102=[];
+function familyBreadcrumb102(id){if(familyTrail102.at(-1)===id&&familyTrail102.every((x,i)=>map.has(x)&&(!i||kids(familyTrail102[i-1]).some(c=>c.id===x))))return familyTrail102;return ancestorIds(id).reverse()} 
 const small101=()=>matchMedia('(max-width: 700px)').matches;
 const valid101=id=>Boolean(id&&map.has(id));
 function revealTree101(id){requestAnimationFrame(()=>{if(mode!=='tree'||!valid101(id)||$('tree-panel').hidden)return;let canvas=$('canvas'),target=Array.from($('tree').querySelectorAll('[data-member]')).find(e=>e.dataset.member===id);if(!target)return;let c=canvas.getBoundingClientRect(),t=target.getBoundingClientRect();canvas.scrollLeft+=t.left-c.left-(canvas.clientWidth-t.width)/2;canvas.scrollTop+=t.top-c.top-Math.max(12,(canvas.clientHeight-t.height)/3);});}
-function ensureTreeVisible101(id){if(!valid101(id))return;let n=map.get(id);if($('branch').value&&n.id!=='root'&&n.branch!==$('branch').value)$('branch').value='';if($('generation').value&&n.gen>Number($('generation').value))$('generation').value='';ancestorIds(id).forEach(x=>expanded.add(x));}
+function ensureTreeVisible101(id){if(!valid101(id))return;let n=map.get(id);if($('branch').value&&!matchesLineage102(n,$('branch').value))$('branch').value='';if($('generation').value&&!match(n))$('generation').value='';allAncestors102(id).forEach(x=>expanded.add(x));}
 function showControls101(){let isBook=mode==='book',isTree=mode==='tree';$('genealogy').dataset.view=mode;document.querySelector('.genealogy-main .tools').hidden=isBook;$('filter-toggle').hidden=!isTree||!small101();$('tree-filters').hidden=!isTree||(small101()&&!filterOpen101);$('filter-toggle').setAttribute('aria-expanded',String(filterOpen101));$('filter-toggle').textContent=filterOpen101?'☷ Tutup filter':'☷ Filter';$('results').hidden=true;}
 function updateRoute101(){document.body.classList.toggle('genealogy-active',location.hash==='#silsilah');showControls101();}
-function navigateFamily101(id){if(!valid101(id))return;focus101=selected=familyFocus=id;$('search').value=map.get(id).name;renderFamily();if(small101())window.scrollTo(0,0);}
+function navigateFamily101(id){if(!valid101(id))return;let trail=familyBreadcrumb102(familyFocus),pos=trail.indexOf(id);familyTrail102=pos>=0?trail.slice(0,pos+1):kids(familyFocus).some(c=>c.id===id)?[...trail,id]:ancestorIds(id).reverse();focus101=selected=familyFocus=id;$('search').value=map.get(id).name;renderFamily();if(small101())window.scrollTo(0,0);}
 const setModeBefore101=setMode;
 setMode=function(m){let old=mode;if(old==='family'&&valid101(familyFocus))focus101=familyFocus;if(!valid101(focus101))focus101=valid101(selected)?selected:'';if(m==='family'&&valid101(focus101))familyFocus=focus101;if(m==='tree'&&valid101(focus101)){selected=focus101;ensureTreeVisible101(focus101);}setModeBefore101(m);showControls101();requestAnimationFrame(fitCanvas101);if(m==='tree'&&valid101(focus101))revealTree101(focus101);if(old!==m&&small101())window.scrollTo(0,0);};
-focusMember=function(id){if(!valid101(id))return;focus101=selected=familyFocus=id;ensureTreeVisible101(id);renderCurrent();if(mode==='tree')revealTree101(id);else if(mode==='book'){let i=bookPages.findIndex(p=>p.entries?.some(e=>e.id===id));if(i>=0){bookPage=i;drawBook();}}if(small101())window.scrollTo(0,0);};
+focusMember=function(id){if(!valid101(id))return;familyTrail102=[];focus101=selected=familyFocus=id;ensureTreeVisible101(id);renderCurrent();if(mode==='tree')revealTree101(id);else if(mode==='book'){let i=bookPages.findIndex(p=>p.entries?.some(e=>e.id===id));if(i>=0){bookPage=i;drawBook();}}if(small101())window.scrollTo(0,0);};
 // Reset only the tree navigation anchor when the user explicitly requests reset.
 const resetBefore101=$('reset').onclick;$('reset').onclick=()=>{focus101='';familyFocus='root';$('search').value='';resetBefore101();};
 $('filter-toggle').onclick=()=>{filterOpen101=!filterOpen101;showControls101();};

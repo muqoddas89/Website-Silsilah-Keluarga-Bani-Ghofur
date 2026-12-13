@@ -1,6 +1,6 @@
 'use strict';
 // Independent graph engine; all visible people, not just tree nodes.
-function createKinship(members,links,marriages){
+function createKinship(members,links,marriages,generationFor=m=>m.generation?[m.generation]:[]){
  const p=new Map(members.map(m=>[m.id,m])), up=new Map(), down=new Map(), sp=new Map();
  const add=(map,a,b)=>{if(!map.has(a))map.set(a,new Set());map.get(a).add(b)};
  for(const r of links)if(p.has(r.parent_id)&&p.has(r.child_id)&&r.relationship_type==='biological'){add(up,r.child_id,r.parent_id);add(down,r.parent_id,r.child_id)}
@@ -25,7 +25,7 @@ function createKinship(members,links,marriages){
  if(besan)return {ab:['Besan','Besan'],ba:['Besan','Besan'],description:'Anak dari kedua anggota tercatat sebagai pasangan.',path:[name(a)+' → '+name(besan)+' ↔ '+name(get(sp,besan).find(y=>get(down,b).includes(y)))+' ← '+name(b)]};
  if(c){let {x,y,r}=c;return {ab:aff(a,b,r,x!==a,y!==b),ba:aff(b,a,{u:r.v,v:r.u},y!==b,x!==a),description:[x!==a?name(a)+' pasangan '+name(x):'',y!==b?name(b)+' pasangan '+name(y):'','Leluhur bersama: '+name(r.c)].filter(Boolean).join('. '),path:[r.pa.map(name).join(' → '),r.pb.map(name).join(' → ')]}}
  let q=[a],paths=new Map([[a,name(a)]]);for(let i=0;i<q.length;i++){let id=q[i];for(let [m,t] of [[up,'orang tua'],[down,'anak'],[sp,'pasangan']])for(let z of get(m,id))if(!paths.has(z)){paths.set(z,paths.get(id)+' → '+t+': '+name(z));q.push(z)}}return {ab:[paths.has(b)?'Kerabat melalui pernikahan':'Belum diketahui',paths.has(b)?'Sedulur liwat pasangan':'Durung dingerteni'],ba:[paths.has(b)?'Kerabat melalui pernikahan':'Belum diketahui',paths.has(b)?'Sedulur liwat pasangan':'Durung dingerteni'],description:'Panggilan khusus belum dapat dipastikan dari data.',path:paths.has(b)?[paths.get(b)]:[]};}
- function label(m){let partners=get(sp,m.id).map(name),parents=get(up,m.id).map(name),gens=get(sp,m.id).map(x=>p.get(x)?.generation).filter(Boolean);return [m.full_name,m.is_descendant?(m.generation?'G'+m.generation:'Keturunan'):'Pasangan'+(gens.length?' G'+[...new Set(gens)].join('/G'):''),parents.length?'Anak '+parents.join(' & '):'',partners.length?'Pasangan '+partners.join(' / '):''].filter(Boolean).join(' · ')}
+ function label(m){let partners=get(sp,m.id).map(name),parents=get(up,m.id).map(name),gens=get(sp,m.id).flatMap(x=>generationFor(p.get(x))).filter(Boolean);return [m.full_name,m.is_descendant?(generationFor(m).length?'G'+generationFor(m).join('/G'):'Keturunan'):'Pasangan'+(gens.length?' G'+[...new Set(gens)].sort((a,b)=>a-b).join('/G'):''),parents.length?'Anak '+parents.join(' & '):'',partners.length?'Pasangan '+partners.join(' / '):''].filter(Boolean).join(' · ')}
  return {result,label};
 }
 if(typeof module!=='undefined')module.exports=createKinship;
