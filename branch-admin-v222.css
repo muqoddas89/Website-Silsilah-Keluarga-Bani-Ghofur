@@ -1,1 +1,10 @@
-.genealogy-credits{padding:1.25rem 0 1.75rem;border-top:1px solid #c8b98c55}.genealogy-credits h3{margin:0 0 .55rem;color:inherit}.genealogy-credits p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.65}.genealogy-credits[hidden],.tree-admin-actions:empty{display:none!important}.admin-form input[readonly]{background:#eef0e8}.admin-form textarea{min-height:120px}.admin-bar #admin-status{overflow-wrap:anywhere}
+/* Credits: shared contact alignment, restrained footer typography. */
+.contact .genealogy-credits{padding-inline:clamp(16px,4vw,48px);padding-block:0;margin-top:22px;}
+.genealogy-credits>h3{border-top:1px solid #d4af6055;padding-top:19px;margin:0 0 16px;font-size:1.22rem;line-height:1.25;color:#fff5dc;}
+.credits-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;}
+.credits-group{min-width:0;}
+.credits-role{font:600 .7rem/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.10em;text-transform:uppercase;color:#e3c780;margin:0 0 7px;overflow-wrap:anywhere;}
+.credits-names{list-style:none;padding:0;margin:0;font-size:.86rem;line-height:1.55;color:#f3eedf;overflow-wrap:anywhere;}
+.credits-names li+li{margin-top:3px;}
+@media(max-width:700px){.contact .genealogy-credits{margin-top:18px}.genealogy-credits>h3{font-size:1.12rem;padding-top:16px;margin-bottom:13px}.credits-grid{grid-template-columns:1fr;gap:15px}.credits-names{font-size:.84rem;line-height:1.55}.credits-role{font-size:.69rem}}
+.genealogy-credits[hidden],.tree-admin-actions:empty{display:none!important}.admin-form input[readonly]{background:#eef0e8}.admin-form textarea{min-height:120px}.admin-bar #admin-status{overflow-wrap:anywhere}

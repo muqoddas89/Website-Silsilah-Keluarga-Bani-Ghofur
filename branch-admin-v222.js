@@ -9,7 +9,23 @@ function canMarriage222(w){return adminRole==='super_admin'||(canEdit222(w.partn
 function canArchive222(p){return p.legacy_id!=='G1-01'&&canEdit222(p.id)&&(adminRole==='super_admin'||(p.generation!==2&&p.id!==adminSession222?.member_id))}
 const loadOld222=load;
 load=async function(){if(accessToken&&adminRole){const token=accessToken;let session=await rpc222('bani_admin_session_v222',{});if(token!==accessToken)return;if(!session||session.role!==adminRole){adminSession222=null;throw Error('Penugasan admin telah berubah. Keluar lalu masuk ulang.')}adminSession222=session;}return loadOld222()};
-async function loadCredits222(){let data=await request('/rest/v1/bani_credits_v222?select=content&id=eq.true');credits222=data[0]?.content||'';$('genealogy-credits-text').textContent=credits222;$('genealogy-credits').hidden=!credits222.trim()}
+// Render editable plain text safely, grouping recognized role headings only.
+function renderCredits103(value){
+ const host=$('genealogy-credits-text'); host.replaceChildren();
+ const roles=/^(?:penasehat|penasihat|tim penyusun|penyusun|pelindung|pembina|penanggung jawab|ketua|sekretaris|bendahara|koordinator|editor|kontributor|tim dokumentasi|tim pengembang|pengembang website|desain dan pengembangan)(?:\s*:)?$/i;
+ let group=null, list=null;
+ for(const raw of String(value||'').split(/\r?\n/)){
+  const line=raw.trim(); if(!line)continue;
+  if(roles.test(line)){
+   group=el('div','credits-group'); group.append(el('h4','credits-role',line.replace(/:$/,''))); host.append(group);list=null;
+  }else{
+   if(!group){group=el('div','credits-group');host.append(group);}
+   if(!list){list=el('ul','credits-names');group.append(list);}
+   list.append(el('li','',line));
+  }
+ }
+}
+async function loadCredits222(){let data=await request('/rest/v1/bani_credits_v222?select=content&id=eq.true');credits222=data[0]?.content||'';renderCredits103(credits222);$('genealogy-credits').hidden=!credits222.trim()}
 const loadContentOld222=loadContent;
 loadContent=async function(){await Promise.all([loadContentOld222(),loadCredits222()])};
 if(validKey(cfg.key))loadCredits222().catch(e=>console.warn('Penyusun silsilah:',e.message));
